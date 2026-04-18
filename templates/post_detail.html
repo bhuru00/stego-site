@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>{{ post['title'] }}</h1>
+<p class="meta">
+    Posted by {{ post['username'] }} |
+    Carrier: {{ post['carrier_original_name'] }} |
+    Created: {{ post['created_at'] }}
+</p>
+
+{% if file_ext in display_image_exts %}
+    <img src="{{ url_for('serve_posted_file', filename=post['stored_filename']) }}" alt="Posted image">
+{% elif file_ext in ['mp4', 'mov', 'avi'] %}
+    <video controls>
+        <source src="{{ url_for('serve_posted_file', filename=post['stored_filename']) }}">
+    </video>
+{% elif file_ext in ['mp3', 'wav', 'ogg'] %}
+    <audio controls>
+        <source src="{{ url_for('serve_posted_file', filename=post['stored_filename']) }}">
+    </audio>
+{% else %}
+    <p>Preview not available for this file type.</p>
+{% endif %}
+
+<p>
+    <a href="{{ url_for('download_posted_file', filename=post['stored_filename']) }}">Download modified file</a>
+</p>
+
+{% if user %}
+<p>
+    <a href="{{ url_for('extract_view', post_id=post['id']) }}">Extract hidden message</a>
+</p>
+{% endif %}
+{% endblock %}

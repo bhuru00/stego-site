@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Extract Hidden Message</h1>
+<p>Post: <strong>{{ post['title'] }}</strong></p>
+
+<form method="post">
+    <div class="row">
+        <div>
+            <label>Starting bit S</label>
+            <input type="number" name="start_bit" min="0" required>
+        </div>
+        <div>
+            <label>Period L</label>
+            <input type="number" name="period" min="1" required>
+        </div>
+    </div>
+
+    <label>Mode C</label>
+    <select name="mode" required>
+        <option value="lsb">LSB (Least Significant Bit)</option>
+        <option value="msb">MSB (Most Significant Bit)</option>
+    </select>
+
+    <button type="submit">Extract</button>
+</form>
+
+{% if recovered %}
+<hr>
+<p>Recovered file: {{ recovered['filename'] }} ({{ recovered['size'] }} bytes)</p>
+<p><a href="{{ url_for('download_recovered', filename=recovered['filename']) }}">Download recovered message</a></p>
+{% endif %}
+{% endblock %}

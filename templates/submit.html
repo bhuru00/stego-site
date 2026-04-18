@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Create a Stego Post</h1>
+<form method="post" enctype="multipart/form-data">
+    <label>Post title</label>
+    <input type="text" name="title" required>
+
+    <label>Carrier file (P)</label>
+    <input type="file" name="carrier_file" required>
+
+    <label>Secret message file (M)</label>
+    <input type="file" name="secret_file" required>
+
+    <div class="row">
+        <div>
+            <label>Starting bit S</label>
+            <input type="number" name="start_bit" min="0" value="128" required>
+        </div>
+        <div>
+            <label>Period L</label>
+            <input type="number" name="period" min="1" value="8" required>
+        </div>
+    </div>
+
+    <label>Mode C</label>
+<select name="mode" required>
+    <option value="lsb">LSB (Least Significant Bit)</option>
+    <option value="msb">MSB (Most Significant Bit)</option>
+</select>
+
+    <button type="submit">Embed and post</button>
+</form>
+{% endblock %}
